@@ -45,7 +45,6 @@ public class GlobalMouseListener implements NativeKeyListener, NativeMouseInputL
         } else if (MacroManager.isRecording() && (!HotkeyDialog.inHotKeyDialog)) {
             long now = System.currentTimeMillis();
             long delay = now - MacroManager.getLastTime();
-
             int awtKeyCode = toAwtKeyCode(e.getKeyCode());
             MacroManager.recordAction(new MouseAction(0, 0, 10, 0, delay, 0, e.getKeyCode(), awtKeyCode));
             MacroManager.setLastTime(now);
@@ -207,6 +206,29 @@ public class GlobalMouseListener implements NativeKeyListener, NativeMouseInputL
             case NativeKeyEvent.VC_F10: return java.awt.event.KeyEvent.VK_F10;
             case NativeKeyEvent.VC_F11: return java.awt.event.KeyEvent.VK_F11;
             case NativeKeyEvent.VC_F12: return java.awt.event.KeyEvent.VK_F12;
+            case NativeKeyEvent.VC_PRINTSCREEN: return java.awt.event.KeyEvent.VK_PRINTSCREEN;
+            case NativeKeyEvent.VC_SCROLL_LOCK: return java.awt.event.KeyEvent.VK_SCROLL_LOCK;
+            case NativeKeyEvent.VC_PAUSE: return java.awt.event.KeyEvent.VK_PAUSE;
+            case NativeKeyEvent.VC_HOME: return java.awt.event.KeyEvent.VK_HOME;
+            case NativeKeyEvent.VC_END: return java.awt.event.KeyEvent.VK_END;
+            case NativeKeyEvent.VC_PAGE_UP: return java.awt.event.KeyEvent.VK_PAGE_UP;
+            case NativeKeyEvent.VC_PAGE_DOWN: return java.awt.event.KeyEvent.VK_PAGE_DOWN;
+            case NativeKeyEvent.VC_UP: return java.awt.event.KeyEvent.VK_UP;
+            case NativeKeyEvent.VC_DOWN: return java.awt.event.KeyEvent.VK_DOWN;
+            case NativeKeyEvent.VC_LEFT: return java.awt.event.KeyEvent.VK_LEFT;
+            case NativeKeyEvent.VC_RIGHT: return java.awt.event.KeyEvent.VK_RIGHT;
+            case NativeKeyEvent.VC_INSERT: return java.awt.event.KeyEvent.VK_INSERT;
+            case NativeKeyEvent.VC_DELETE: return java.awt.event.KeyEvent.VK_DELETE;
+            case NativeKeyEvent.VC_NUM_LOCK: return java.awt.event.KeyEvent.VK_NUM_LOCK;
+            case NativeKeyEvent.VC_SEMICOLON: return java.awt.event.KeyEvent.VK_SEMICOLON;
+            case NativeKeyEvent.VC_QUOTE: return java.awt.event.KeyEvent.VK_QUOTE;
+            case NativeKeyEvent.VC_COMMA: return java.awt.event.KeyEvent.VK_COMMA;
+            case NativeKeyEvent.VC_PERIOD: return java.awt.event.KeyEvent.VK_PERIOD;
+            case NativeKeyEvent.VC_SLASH: return java.awt.event.KeyEvent.VK_SLASH;
+            case NativeKeyEvent.VC_BACKQUOTE: return java.awt.event.KeyEvent.VK_BACK_QUOTE;
+            case NativeKeyEvent.VC_OPEN_BRACKET: return java.awt.event.KeyEvent.VK_OPEN_BRACKET;
+            case NativeKeyEvent.VC_CLOSE_BRACKET: return java.awt.event.KeyEvent.VK_CLOSE_BRACKET;
+            case NativeKeyEvent.VC_BACK_SLASH: return java.awt.event.KeyEvent.VK_BACK_SLASH;
             default: return nativeKeyCode;
         }
     }
